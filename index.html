@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#243eaa"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
+<title>NUMERIA</title>
+<style>body{margin:0;background:#eef2ff;color:#172554;font:16px system-ui;display:grid;min-height:100vh;place-items:center}main{background:white;padding:32px;border-radius:24px;max-width:420px;margin:20px;text-align:center;box-shadow:0 12px 40px #1e3a8a20}img{width:88px;border-radius:20px}button{background:#243eaa;color:white;border:0;border-radius:12px;padding:14px 20px;font:inherit;cursor:pointer;margin:6px}small{color:#475569}h1{margin-bottom:4px}[hidden]{display:none!important}</style>
+</head><body><main><img src="./icon-192.png" alt="Logo NUMERIA"><h1>NUMERIA</h1>
+<p>Smart Assessment &amp; Question Bank</p>
+<button id="open">Buka NUMERIA</button><button id="install" hidden>Instal aplikasi</button>
+<p id="status" role="status"></p>
+<details><summary>Cara instal</summary><p>Android: menu Chrome → Instal aplikasi atau Tambahkan ke layar utama. iPhone: Safari → Bagikan → Tambahkan ke Layar Utama. Laptop: gunakan menu instal di Chrome atau Edge.</p></details>
+<p><small>Memerlukan internet untuk membuka NUMERIA. Login dan akses mengikuti izin Google Apps Script.</small></p>
+</main><script>
+const appUrl="https://script.google.com/macros/s/AKfycbxwOUZKuv0dc_nQA08UL7I0SukSY1luRqsrfZyO9FwaIqT7HehMji7PhtE5RGlDHlDP/exec";
+const statusEl=document.getElementById('status');
+document.getElementById('open').onclick=()=>{location.href=appUrl};
+let promptEvent;
+const install=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;install.hidden=false});
+install.onclick=async()=>{if(!promptEvent)return;await promptEvent.prompt();promptEvent=null;install.hidden=true};
+window.addEventListener('appinstalled',()=>{install.hidden=true;statusEl.textContent='Aplikasi terpasang.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

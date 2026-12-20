@@ -1,0 +1,8 @@
+NUMERIA PWA peluncur — revisi satu tautan
+URL Google Apps Script sudah diatur di index.html. Tidak perlu memasukkan URL di setiap perangkat.
+Unggah semua file dalam folder ini ke root repository NUMERIAexam di GitHub, timpa file lama dengan nama sama, lalu commit.
+Buka https://sursur041015-lgtm.github.io/NUMERIAexam/ setelah Pages selesai memperbarui.
+Jika masih tampil versi lama, muat ulang atau buka di tab privat untuk memeriksa.
+Instal lewat menu browser. Aplikasi utama dibuka melalui tombol Buka NUMERIA dan tetap memerlukan internet.
+Akses pengguna mengikuti pengaturan deployment dan izin Google Apps Script. Paket ini bukan konversi penuh antarmuka dan tidak mengatur login atau hak akses.
+Jangan unggah API key, kata sandi, atau data siswa. URL aplikasi publik di halaman ini.
